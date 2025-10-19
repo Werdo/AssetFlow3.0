@@ -1,0 +1,75 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const morgan = require('morgan');
+require('dotenv').config();
+
+const connectDB = require('./config/database');
+
+// Crear aplicación Express
+const app = express();
+
+// Conectar a MongoDB
+connectDB();
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(morgan('dev'));
+
+// Rutas básicas
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'AssetFlow 3.0 API',
+    version: '3.0.0',
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    success: true,
+    message: 'AssetFlow API is running',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// Manejador de errores 404
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Route not found',
+    path: req.originalUrl
+  });
+});
+
+// Manejador de errores global
+app.use((err, req, res, next) => {
+  console.error('Error:', err.stack);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || 'Internal server error',
+    ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
+  });
+});
+
+// Iniciar servidor
+const PORT = process.env.BACKEND_PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log('');
+  console.log('========================================');
+  console.log('   AssetFlow 3.0 - Backend API Server');
+  console.log('========================================');
+  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`🌐 URL: http://localhost:${PORT}`);
+  console.log(`🏥 Health check: http://localhost:${PORT}/api/health`);
+  console.log('========================================');
+  console.log('');
+});
+
+module.exports = app;
