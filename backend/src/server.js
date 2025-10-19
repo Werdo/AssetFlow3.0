@@ -20,6 +20,7 @@ app.use(morgan('dev'));
 
 // Importar rutas
 const authRoutes = require('./routes/authRoutes');
+const articleRoutes = require('./routes/articleRoutes');
 
 // Rutas básicas
 app.get('/', (req, res) => {
@@ -42,6 +43,7 @@ app.get('/api/health', (req, res) => {
 
 // Rutas de API
 app.use('/api/auth', authRoutes);
+app.use('/api/articles', articleRoutes);
 
 // Manejador de errores 404
 app.use((req, res) => {
