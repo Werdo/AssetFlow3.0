@@ -18,6 +18,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
 
+// Importar rutas
+const authRoutes = require('./routes/authRoutes');
+
 // Rutas básicas
 app.get('/', (req, res) => {
   res.json({
@@ -36,6 +39,9 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString()
   });
 });
+
+// Rutas de API
+app.use('/api/auth', authRoutes);
 
 // Manejador de errores 404
 app.use((req, res) => {
