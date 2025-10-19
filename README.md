@@ -1,403 +1,154 @@
 # AssetFlow 3.0
 
-> **Sistema Integral de Gestión de Activos para Oficinas Postales**
+Asset Management System for Postal Offices - Full Stack Application
 
-![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)
-![Status](https://img.shields.io/badge/status-en_desarrollo-yellow.svg)
-![License](https://img.shields.io/badge/license-Proprietary-red.svg)
+## Overview
 
----
+AssetFlow 3.0 is a comprehensive asset management system designed specifically for postal offices. It provides complete inventory tracking, client management, warehouse operations, invoicing, and financial management in a modern, full-stack web application.
 
-## 📋 Descripción
+## Tech Stack
 
-AssetFlow 3.0 es un sistema completo de gestión de activos diseñado específicamente para la administración de oficinas postales. Ofrece control total sobre inventarios, movimientos de mercancía, depósitos temporales, facturación y reportes analíticos en tiempo real.
+### Backend
+- **Node.js 18** with Express.js 4.18.2
+- **MongoDB 6.0** with Mongoose 8.0.3
+- **JWT Authentication** with bcrypt password hashing
+- **Express Validator** for input validation
+- **Docker** with multi-stage builds
 
-**Características Principales:**
-- ✅ Gestión de artículos y familias con categorización
-- ✅ Sistema de albaranes de entrada/salida con trazabilidad
-- ✅ Control de depósitos temporales con estados
-- ✅ Facturación automatizada con cálculos integrados
-- ✅ Dashboard con métricas en tiempo real
-- ✅ Gestión multi-almacén con ubicaciones jerárquicas
-- ✅ Trazabilidad completa por lotes (FIFO/FEFO)
-- ✅ Sistema de roles y permisos (Admin, Manager, User)
-- ✅ Auditoría completa de acciones del sistema
+### Frontend
+- **React 18.2.0** with TypeScript 5.2.2
+- **Vite 5.0.8** as build tool
+- **Bootstrap 5.3.2** for responsive UI
+- **React Router DOM 6.20.1** for routing
+- **React Query 3.39.3** for data fetching
+- **Zustand 4.4.7** for state management
+- **Formik 2.4.5 + Yup 1.3.3** for forms
+- **Axios 1.6.2** for API calls
+- **Chart.js + Recharts** for data visualization
 
----
+## Features
 
-## 🏗️ Arquitectura
+### Core Modules
+1. **Articles** - Complete product/article catalog with families
+2. **Families** - Hierarchical organization of articles
+3. **Clients** - Customer database with credit management
+4. **Warehouses** - Multi-warehouse support
+5. **Locations** - Storage location management within warehouses
+6. **Stock** - Real-time inventory tracking with movements
+7. **Lots** - Batch tracking with FIFO/FEFO support
+8. **Delivery Notes** - Inbound/outbound operations
+9. **Deposits** - Payment deposit tracking
+10. **Invoices** - Complete invoicing with payment tracking
+11. **Users** - Role-based user management (Admin only)
+12. **Settings** - System configuration (Admin only)
 
-### Stack Tecnológico
+### Key Features
+- JWT-based authentication with role-based access control (admin, manager, user)
+- Real-time inventory tracking with stock movements
+- FIFO/FEFO lot tracking with expiration management
+- Multi-warehouse support with inter-warehouse transfers
+- Complete invoicing system with payment tracking and overdue detection
+- Delivery note workflow (pending → approved → processed)
+- Soft deletes and audit trails (createdBy, updatedBy)
+- Responsive design with Bootstrap
+- Docker deployment ready
 
-**Frontend:**
-- React 18.2 + TypeScript
-- Vite 5.0 (Build tool)
-- Bootstrap 5.3.2 + React Bootstrap
-- Plantilla Facit integrada
-- Axios + React Router DOM
+## Getting Started
 
-**Backend:**
-- Node.js (LTS)
-- Express.js 4.18.2
-- Mongoose 8.0.3 (ODM para MongoDB)
-- JWT para autenticación
-- bcryptjs para encriptación
-
-**Base de Datos:**
-- MongoDB 6.0
-
-**Infraestructura:**
-- Docker + Docker Compose
-- Nginx (Reverse proxy)
-- SSL con Let's Encrypt
-
----
-
-## 🚀 Inicio Rápido
-
-### Prerrequisitos
-
-- Node.js 18+
-- Docker y Docker Compose
-- Git
-- Acceso al servidor: `167.235.58.24`
-
-### Instalación Local (Desarrollo)
+### Docker Deployment (Recommended)
 
 ```bash
-# 1. Clonar repositorio
-git clone https://github.com/werdo/assetflow-3.0.git
-cd assetflow-3.0
+# Clone the repository
+git clone https://github.com/Werdo/AssetFlow3.0.git
+cd AssetFlow3.0
 
-# 2. Configurar variables de entorno
+# Create environment files
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+
+# Edit the .env files with your configuration
+
+# Build and start all services
+docker compose up -d
+
+# View logs
+docker compose logs -f
+```
+
+Services will be available at:
+- Frontend: http://localhost
+- Backend API: http://localhost:5000
+- MongoDB: localhost:27017
+
+### Local Development
+
+#### Backend Setup
+```bash
+cd backend
+npm install
 cp .env.example .env
-# Editar .env con tus valores
-
-# 3. Instalar dependencias backend
-cd backend
-npm install
-
-# 4. Instalar dependencias frontend
-cd ../frontend
-npm install
-
-# 5. Iniciar backend (terminal 1)
-cd backend
-npm run dev
-
-# 6. Iniciar frontend (terminal 2)
-cd frontend
+# Edit .env with your MongoDB connection string
 npm run dev
 ```
 
-**Acceder a:** `http://localhost:3000`
-
-### Instalación con Docker (Producción)
-
+#### Frontend Setup
 ```bash
-# 1. Clonar repositorio
-git clone https://github.com/werdo/assetflow-3.0.git
-cd assetflow-3.0
-
-# 2. Configurar variables de entorno
-cp .env.production .env
-
-# 3. Build y ejecutar contenedores
-docker-compose up -d --build
-
-# 4. Verificar estado
-docker-compose ps
-```
-
-**Acceder a:** `https://assetflow.oversunenergy.com`
-
----
-
-## 📦 Módulos del Sistema
-
-### 1. **Assets Module** - Artículos y Familias
-Gestión completa del catálogo de productos con categorización por familias, códigos de barras, precios y estados.
-
-### 2. **Movements Module** - Albaranes
-Sistema de albaranes de entrada y salida con actualización automática de stock, selección FIFO/FEFO de lotes y trazabilidad completa.
-
-### 3. **Deposits Module** - Depósitos
-Control de almacenamiento temporal con fechas de inicio/cierre, estados y generación automática de movimientos.
-
-### 4. **Invoicing Module** - Facturación
-Generación y gestión de facturas con cálculos automáticos, envío por email y control de pagos.
-
-### 5. **Reports Module** - Reportes y Analytics
-Dashboard con KPIs, gráficos interactivos y exportación a Excel/PDF/CSV.
-
-### 6. **Admin Users** - Gestión de Usuarios
-Panel de administración con roles, permisos, audit logs y access logs.
-
-### 7. **Admin Clients** - Gestión de Clientes
-CRUD completo de clientes con historial de movimientos y facturación.
-
-### 8. **Admin Warehouses** - Gestión de Almacenes
-Almacenes multi-cliente con ubicaciones jerárquicas e importación masiva.
-
-### 9. **Admin Stock** - Gestión de Stock
-Consulta en tiempo real, transferencias entre almacenes y ajustes de inventario.
-
-### 10. **Admin Lots** - Gestión de Lotes
-Trazabilidad end-to-end con códigos QR y alertas de caducidad.
-
-### 11. **Settings** - Configuración
-Panel de configuración global del sistema, empresa, facturación, stock e integraciones.
-
----
-
-## 🔐 Seguridad
-
-- Autenticación JWT con tokens de 7 días
-- Passwords encriptados con bcryptjs
-- Sistema de roles y permisos
-- Audit logs de todas las acciones
-- Rate limiting en endpoints críticos
-- Validación de inputs con express-validator
-- CORS configurado correctamente
-- SSL/TLS en producción
-
----
-
-## 📚 Documentación
-
-- **[PROJECT.md](./PROJECT.md)** - Documento principal del proyecto
-- **[QUICKSTART.md](./QUICKSTART.md)** - Guía de inicio rápido
-- **[DEVELOPMENT.md](./DEVELOPMENT.md)** - Guía para desarrolladores
-- **[API.md](./API.md)** - Documentación completa de la API
-- **[DATABASE.md](./DATABASE.md)** - Schemas y relaciones de BD
-- **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Guía de despliegue
-- **[SECURITY.md](./SECURITY.md)** - Checklist de seguridad
-- **[TODO.md](./TODO.md)** - Lista de tareas y roadmap
-- **[CHANGELOG.md](./CHANGELOG.md)** - Historial de cambios
-
----
-
-## 🛠️ Desarrollo
-
-### Estructura del Proyecto
-
-```
-assetflow-3.0/
-├── backend/                 # Backend Node.js + Express
-│   ├── src/
-│   │   ├── controllers/    # Controladores
-│   │   ├── models/         # Modelos Mongoose
-│   │   ├── routes/         # Rutas Express
-│   │   ├── middleware/     # Middlewares
-│   │   ├── services/       # Lógica de negocio
-│   │   ├── utils/          # Utilidades
-│   │   └── server.js       # Entry point
-│   ├── Dockerfile
-│   └── package.json
-├── frontend/               # Frontend React + TypeScript
-│   ├── src/
-│   │   ├── components/    # Componentes reutilizables
-│   │   ├── pages/         # Páginas/Vistas
-│   │   ├── contexts/      # Context API
-│   │   ├── hooks/         # Custom hooks
-│   │   ├── services/      # Servicios API
-│   │   └── config/        # Configuración
-│   ├── Dockerfile
-│   └── package.json
-├── .credentials/          # Credenciales (NO commitear)
-├── .logs/                 # Logs del sistema
-├── docs/                  # Documentación adicional
-├── scripts/               # Scripts de utilidad
-├── docker-compose.yml
-├── .env.example
-├── .gitignore
-└── README.md
-```
-
-### Scripts Disponibles
-
-**Backend:**
-```bash
-npm run dev      # Desarrollo con nodemon
-npm start        # Producción
-npm test         # Ejecutar tests
-```
-
-**Frontend:**
-```bash
-npm run dev      # Desarrollo
-npm run build    # Build para producción
-npm run preview  # Preview del build
-npm test         # Ejecutar tests
-```
-
-### Flujo de Trabajo con Git
-
-```bash
-# 1. Crear feature branch
-git checkout -b feature/nombre-feature
-
-# 2. Hacer cambios y commits
-git add .
-git commit -m "feat: descripción del cambio"
-
-# 3. Push a GitHub
-git push origin feature/nombre-feature
-
-# 4. Crear Pull Request en GitHub
-
-# 5. Después de review y merge
-git checkout main
-git pull origin main
-```
-
-### Convenciones de Commits
-
-- `feat:` Nueva funcionalidad
-- `fix:` Corrección de bug
-- `docs:` Cambios en documentación
-- `style:` Formato, sin cambios de código
-- `refactor:` Refactorización de código
-- `test:` Añadir o modificar tests
-- `chore:` Tareas de mantenimiento
-
----
-
-## 🧪 Testing
-
-```bash
-# Backend tests
-cd backend
-npm test
-npm run test:coverage
-
-# Frontend tests
 cd frontend
-npm test
-npm run test:coverage
-
-# E2E tests (opcional)
-npm run test:e2e
+npm install
+cp .env.example .env
+# Edit .env with your API URL
+npm run dev
 ```
 
----
+## Environment Variables
 
-## 🚀 Deployment
-
-### Servidor de Producción
-
-- **Host:** 167.235.58.24
-- **OS:** Ubuntu 24.04
-- **Dominio:** assetflow.oversunenergy.com
-- **SSL:** Configurado con Let's Encrypt
-
-### Deploy Automático
-
-```bash
-# En el servidor
-cd /var/www/assetflow
-git pull origin main
-docker-compose down
-docker-compose up -d --build
+### Backend (.env)
+```
+PORT=5000
+MONGODB_URI=mongodb://admin:password@mongodb:27017/assetflow?authSource=admin
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+JWT_EXPIRE=7d
+NODE_ENV=development
 ```
 
-### Verificar Deployment
-
-```bash
-# Health check backend
-curl https://assetflow.oversunenergy.com/api/health
-
-# Ver logs
-docker logs assetflow-backend -f
-docker logs assetflow-frontend -f
-docker logs assetflow-mongodb -f
+### Frontend (.env)
+```
+VITE_API_URL=http://localhost:5000/api
 ```
 
----
+## API Documentation
 
-## 📊 Monitoreo
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login user
+- `GET /api/auth/me` - Get current user
+- `GET /api/auth/users` - Get all users (Admin only)
 
-### Logs
+### Resources
+All resource endpoints follow RESTful conventions with pagination, search, and filtering support.
 
-```bash
-# Ver logs en tiempo real
-tail -f .logs/session-$(date +%Y-%m-%d).log
+## Development Status
 
-# Ver logs de Docker
-docker logs assetflow-backend -f
-```
+### Completed
+- ✅ Backend API (Express + MongoDB)
+- ✅ Authentication system (JWT)
+- ✅ 12 Database models with relationships
+- ✅ All backend controllers and routes
+- ✅ Docker configuration
+- ✅ Frontend core (React + TypeScript)
+- ✅ Authentication pages (Login/Register)
+- ✅ Protected routing
+- ✅ Dashboard layout
 
-### Métricas
+### In Progress
+- 🔄 Frontend CRUD modules for all resources
+- 🔄 Charts and data visualization
+- 🔄 Advanced filtering and search
 
-- Tiempo de respuesta API: < 300ms
-- Disponibilidad: > 99.5%
-- Rate de errores: < 1%
+## License
 
----
-
-## 🔄 Backups
-
-Backups automáticos diarios a las 02:00 AM.
-
-```bash
-# Backup manual
-bash scripts/backup.sh
-
-# Restaurar backup
-bash scripts/restore.sh YYYY-MM-DD
-```
-
-**Ubicación:** `/backup/assetflow/`
-**Retención:** 30 días
+Proprietary - All rights reserved
 
 ---
 
-## 👥 Equipo
-
-- **Product Owner:** ppelaez@oversunenergy.com
-- **Tech Lead:** ppelaez@oversunenergy.com
-- **Organización:** Oversun Energy
-
----
-
-## 📝 Licencia
-
-Proprietary - © 2025 Oversun Energy. Todos los derechos reservados.
-
----
-
-## 🆘 Soporte
-
-Para preguntas o problemas:
-- Email: ppelaez@oversunenergy.com
-- Ver: [DEVELOPMENT.md](./DEVELOPMENT.md) para troubleshooting
-
----
-
-## 🗺️ Roadmap
-
-Ver [TODO.md](./TODO.md) para el plan de desarrollo completo.
-
-**Fase Actual:** Setup y documentación inicial
-
-**Próximos Hitos:**
-- ✅ Documentación completa
-- 🔄 Backend Core (2 semanas)
-- 📋 Backend Módulos (4 semanas)
-- 🎨 Frontend Core (2 semanas)
-- 🖼️ Frontend Módulos (4 semanas)
-- 🧪 Testing y Deploy (2 semanas)
-
-**Fecha Estimada Release:** 15 semanas (~3.5 meses)
-
----
-
-## 🙏 Agradecimientos
-
-- Plantilla Facit para el diseño base del frontend
-- Comunidad de MongoDB, React y Express.js
-- Claude Code para asistencia en desarrollo
-
----
-
-**AssetFlow 3.0** - Gestión de Activos Inteligente 📦✨
+Built with ❤️ for Postal Office Asset Management
