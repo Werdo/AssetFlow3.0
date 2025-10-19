@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log
+.env
+.env.local
+.git
+.gitignore
+*.md
+.DS_Store
+uploads/*
+logs/*
+.vscode
+.idea
+*.log
+coverage
+.nyc_output
+.credentials
