@@ -24,7 +24,12 @@ const articleRoutes = require('./routes/articleRoutes');
 const familyRoutes = require('./routes/familyRoutes');
 const clientRoutes = require('./routes/clientRoutes');
 const warehouseRoutes = require('./routes/warehouseRoutes');
+const locationRoutes = require('./routes/locationRoutes');
 const stockRoutes = require('./routes/stockRoutes');
+const lotRoutes = require('./routes/lotRoutes');
+const deliveryNoteRoutes = require('./routes/deliveryNoteRoutes');
+const depositRoutes = require('./routes/depositRoutes');
+const invoiceRoutes = require('./routes/invoiceRoutes');
 
 // Rutas básicas
 app.get('/', (req, res) => {
@@ -51,7 +56,12 @@ app.use('/api/articles', articleRoutes);
 app.use('/api/families', familyRoutes);
 app.use('/api/clients', clientRoutes);
 app.use('/api/warehouses', warehouseRoutes);
+app.use('/api/locations', locationRoutes);
 app.use('/api/stock', stockRoutes);
+app.use('/api/lots', lotRoutes);
+app.use('/api/delivery-notes', deliveryNoteRoutes);
+app.use('/api/deposits', depositRoutes);
+app.use('/api/invoices', invoiceRoutes);
 
 // Manejador de errores 404
 app.use((req, res) => {
