@@ -1,0 +1,272 @@
+# ============================================================================
+# AssetFlow 3.0 - .gitignore
+# ============================================================================
+
+# ============================================================================
+# CREDENCIALES Y CONFIGURACIÓN SENSIBLE (¡NUNCA COMMITEAR!)
+# ============================================================================
+.credentials/
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+*.pem
+*.key
+*.crt
+id_rsa
+id_rsa.pub
+*.ppk
+
+# ============================================================================
+# LOGS (No commitear logs)
+# ============================================================================
+.logs/
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# ============================================================================
+# NODE.JS
+# ============================================================================
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ============================================================================
+# DEPENDENCY DIRECTORIES
+# ============================================================================
+jspm_packages/
+
+# ============================================================================
+# BUILD OUTPUTS
+# ============================================================================
+dist/
+dist-ssr/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+
+# ============================================================================
+# FRONTEND ESPECÍFICO
+# ============================================================================
+# Vite
+*.local
+.vite/
+
+# React
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ============================================================================
+# BACKEND ESPECÍFICO
+# ============================================================================
+uploads/
+temp/
+tmp/
+
+# ============================================================================
+# DATABASE
+# ============================================================================
+mongodb/
+*.sqlite
+*.sqlite3
+*.db
+
+# ============================================================================
+# DOCKER
+# ============================================================================
+docker-compose.override.yml
+*.tar
+*.tar.gz
+
+# ============================================================================
+# BACKUPS
+# ============================================================================
+backup/
+*.backup
+*.bak
+*.dump
+
+# ============================================================================
+# TESTING
+# ============================================================================
+coverage/
+.nyc_output/
+*.lcov
+.coverage/
+htmlcov/
+.tox/
+.pytest_cache/
+.hypothesis/
+
+# ============================================================================
+# IDE Y EDITORES
+# ============================================================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# WebStorm / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ============================================================================
+# OPERATING SYSTEM
+# ============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ============================================================================
+# TEMPORARY FILES
+# ============================================================================
+*.tmp
+*.temp
+*.cache
+.temp/
+.tmp/
+
+# ============================================================================
+# COMPRESSION
+# ============================================================================
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# ============================================================================
+# DOCUMENTOS TEMPORALES
+# ============================================================================
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+# Excepto los de docs/
+!docs/*.pdf
+!docs/*.doc
+!docs/*.docx
+
+# ============================================================================
+# OTROS
+# ============================================================================
+.sass-cache/
+*.pid
+*.seed
+*.pid.lock
+.grunt
+.lock-wscript
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache
+.parcel-cache
+
+# Next.js
+.next
+out
+
+# Nuxt.js
+.nuxt
+
+# Gatsby
+.cache/
+public
+
+# Serverless
+.serverless/
+
+# FuseBox
+.fusebox/
+
+# DynamoDB Local
+.dynamodb/
+
+# TernJS port file
+.tern-port
+
+# Stores VSCode versions used for testing
+.vscode-test
+
+# yarn v2
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# ============================================================================
+# ARCHIVOS ESPECÍFICOS DEL PROYECTO (Si aplica)
+# ============================================================================
+# Descomentar según necesidad:
+# config/local.json
+# scripts/deploy-secrets.sh
